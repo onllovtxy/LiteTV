@@ -93,7 +93,7 @@ export function renderCard(card: MediaCard, opts: CardRenderOpts): string {
       <div class="poster${imgUrl ? ' has-cover' : ''}" style="background:${esc(bg)}">
         ${imgUrl ? `<img src="${esc(imgUrl)}" alt="${esc(card.title)}" loading="lazy" data-fallback-img="1" />` : ''}
         ${rankHtml}
-        <span class="pt" style="${imgUrl ? 'display:none' : ''}">${esc(shortTitle)}</span>
+        <span class="pt">${esc(shortTitle)}</span>
         ${badgeHtml}
       </div>
       <h4 title="${esc(card.title)}">${esc(card.title)}</h4>

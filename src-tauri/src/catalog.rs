@@ -475,6 +475,9 @@ async fn search_bgm_type(
     if !tags.is_empty() {
         filter.insert("tag".to_string(), json!(tags));
     }
+    if sort == "rank" {
+        filter.insert("rank".to_string(), json!([">0"]));
+    }
     let body = json!({
         "keyword": keyword,
         "sort": sort,

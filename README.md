@@ -66,8 +66,12 @@ cd src-tauri && cargo test --lib
 
 ### 构建发行版
 
+请使用 Tauri CLI 构建（确保启用 `custom-protocol` 内嵌前端资源，勿直接运行裸 `cargo build --release`）：
+
 ```bash
 npm run tauri build
+# 仅生成独立 exe 不打安装包：
+npx tauri build --no-bundle
 ```
 
 Release 配置已启用 `lto = true`、`codegen-units = 1`、`opt-level = "s"` 与 `strip = true`。
