@@ -740,24 +740,32 @@ const BANNER_GRADIENTS: &[&str] = &[
     "linear-gradient(120deg,#0f2a4a,#1463a8 55%,#37b6ce)",
     "linear-gradient(120deg,#4a1408,#b03a12 55%,#e8873a)",
     "linear-gradient(120deg,#123a3a,#1b7a78 55%,#37c7a2)",
+    "linear-gradient(120deg,#2c1e4a,#5a3fa0 55%,#7ca6f5)",
 ];
 
 fn build_banners(primary: &[MediaCard], secondary: &[MediaCard], default_tag: &str) -> Vec<BannerItem> {
     let mut picked: Vec<&MediaCard> = Vec::new();
-    for c in primary.iter().take(2) {
-        picked.push(c);
+    for c in primary.iter().take(3) {
+        if !picked.iter().any(|x| x.title == c.title) {
+            picked.push(c);
+        }
     }
     for c in secondary {
-        if picked.len() >= 4 {
+        if picked.len() >= 5 {
             break;
         }
         if !picked.iter().any(|x| x.title == c.title) {
             picked.push(c);
         }
     }
-    if picked.is_empty() {
-        for c in primary.iter().take(3) {
-            picked.push(c);
+    if picked.len() < 5 {
+        for c in primary {
+            if picked.len() >= 5 {
+                break;
+            }
+            if !picked.iter().any(|x| x.title == c.title) {
+                picked.push(c);
+            }
         }
     }
 

@@ -199,7 +199,7 @@ function renderDownloadsTab(st: ProfileRenderState): string {
                 <div class="sub">
                   <span class="pill ${stInfo.cls}">${esc(stInfo.label)}</span>
                   ${esc(d.sourceName)} · ${esc(formatBytes(d.downloadedBytes))}${segText}${speed ? ` · ${esc(speed)}` : ''}
-                  ${d.error ? ` · <span style="color:#ff8b96">${esc(d.error)}</span>` : ''}
+                  ${d.error ? ` · <span style="color:var(--danger)">${esc(d.error)}</span>` : ''}
                 </div>
                 <div class="progress" style="max-width:420px"><i style="width:${Math.min(100, Math.max(0, d.progress)).toFixed(1)}%"></i></div>
               </div>

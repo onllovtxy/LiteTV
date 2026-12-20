@@ -144,7 +144,7 @@ function startBannerTimer(count: number): void {
     }
     state.bannerIndex = (state.bannerIndex + 1) % count;
     updateBannerDom();
-  }, 4500);
+  }, 3500);
 }
 
 function updateBannerDom(): void {
@@ -410,6 +410,8 @@ function renderHomeView(root: HTMLElement): void {
               `;
             })
             .join('')}
+          <button class="banner-arrow left" type="button" data-action="banner-step" data-dir="-1" aria-label="上一张">‹</button>
+          <button class="banner-arrow right" type="button" data-action="banner-step" data-dir="1" aria-label="下一张">›</button>
           <div class="dots" id="dots">
             ${banners.map((_, i) => `<i data-action="banner-dot" data-index="${i}" class="${i === state.bannerIndex ? 'on' : ''}"></i>`).join('')}
           </div>
@@ -1453,6 +1455,15 @@ async function handleAction(action: string, el: HTMLElement): Promise<void> {
       updateBannerDom();
       const feed = state.homeCache.get(state.homeTab);
       if (feed) startBannerTimer(feed.banners.length);
+      break;
+    }
+    case 'banner-step': {
+      const feed = state.homeCache.get(state.homeTab);
+      if (!feed || feed.banners.length <= 1) break;
+      const dir = Number(el.dataset.dir ?? 1);
+      state.bannerIndex = (state.bannerIndex + dir + feed.banners.length) % feed.banners.length;
+      updateBannerDom();
+      startBannerTimer(feed.banners.length);
       break;
     }
     case 'scroll-row': {

@@ -230,7 +230,7 @@ export function renderDetailSidePanelHtml(d: DetailState): string {
   if (d.chaptersLoading) {
     epsHtml = `<div style="font-size:12.5px;color:var(--text-muted)">正在拉取剧集列表…</div>`;
   } else if (d.chapters?.error) {
-    epsHtml = `<div style="font-size:12.5px;color:#ff8b96">${esc(d.chapters.error)}</div>`;
+    epsHtml = `<div style="font-size:12.5px;color:var(--danger)">${esc(d.chapters.error)}</div>`;
   } else if (d.chapters && d.chapters.roads.length > 0) {
     const roads = d.chapters.roads;
     const roadIdx = Math.min(d.activeRoadIndex, roads.length - 1);
