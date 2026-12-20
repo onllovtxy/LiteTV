@@ -1,0 +1,39 @@
+[package]
+name = "litetv"
+version = "0.1.0"
+description = "轻量高性能桌面端追番看剧应用，兼容 Kazumi 源规则"
+authors = ["onllovtxy"]
+edition = "2021"
+
+[lib]
+name = "litetv_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "stream", "gzip", "deflate", "cookies"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors"] }
+scraper = "0.29"
+ego-tree = "0.11"
+url = "2"
+regex = "1"
+base64 = "0.22"
+uuid = { version = "1", features = ["v4"] }
+chrono = { version = "0.4", features = ["serde"] }
+futures-util = "0.3"
+percent-encoding = "2"
+encoding_rs = "0.8"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true
