@@ -64,15 +64,18 @@ npm run build
 cd src-tauri && cargo test --lib
 ```
 
-### 构建发行版
+### 构建发行版与安装包
 
 请使用 Tauri CLI 构建（确保启用 `custom-protocol` 内嵌前端资源，勿直接运行裸 `cargo build --release`）：
 
 ```bash
+# 生成 Windows NSIS 安装包（自动覆盖安装，并在安装/卸载前自动检测关闭运行中的 LiteTV 进程）：
 npm run tauri build
 # 仅生成独立 exe 不打安装包：
 npx tauri build --no-bundle
 ```
+
+安装包输出位置：`src-tauri/target/release/bundle/nsis/LiteTV_<version>_x64-setup.exe`（支持默认覆盖安装，且保留 `%APPDATA%\com.onllovtxy.litetv` 中的源规则、追番与历史记录）。
 
 Release 配置已启用 `lto = true`、`codegen-units = 1`、`opt-level = "s"` 与 `strip = true`。
 

@@ -302,7 +302,7 @@ section.home-sec {
   transition: opacity 0.55s ease;
   display: flex;
   align-items: flex-end;
-  padding: 26px 56px 28px 34px;
+  padding: 26px 64px 28px 64px;
   color: #ffffff;
 }
 .banner-arrow {
@@ -350,7 +350,7 @@ section.home-sec {
 }
 .banner .slide-art {
   position: absolute;
-  right: 48px;
+  right: 62px;
   top: 50%;
   transform: translateY(-50%);
   height: 82%;
@@ -555,7 +555,8 @@ section.home-sec {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);
   writing-mode: vertical-rl;
   letter-spacing: 3px;
-  max-height: 88%;
+  max-height: calc(100% - 28px);
+  overflow: hidden;
 }
 .poster.has-cover::after {
   content: "";
