@@ -1,4 +1,5 @@
 !macro NSIS_HOOK_PREINSTALL
+  SetOverwrite on
   ; 检测并关闭正在运行的 litetv.exe（含子进程），实现无缝覆盖安装
   nsExec::ExecToStack '"$SYSDIR\taskkill.exe" /F /T /IM litetv.exe'
   Pop $0

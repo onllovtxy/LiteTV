@@ -75,7 +75,7 @@ npm run tauri build
 npx tauri build --no-bundle
 ```
 
-安装包输出位置：`src-tauri/target/release/bundle/nsis/LiteTV_<version>_x64-setup.exe`（支持默认覆盖安装，且保留 `%APPDATA%\com.onllovtxy.litetv` 中的源规则、追番与历史记录）。
+安装包输出位置：`src-tauri/target/release/bundle/nsis/LiteTV_<version>_x64-setup.exe`（默认安装目录为 `E:\App\LiteTV`，若无 E 盘则回退至 `%LOCALAPPDATA%\LiteTV`；支持自动覆盖安装并保留 `%APPDATA%\com.onllovtxy.litetv` 中的源规则、追番与历史记录）。
 
 Release 配置已启用 `lto = true`、`codegen-units = 1`、`opt-level = "s"` 与 `strip = true`。
 

@@ -190,9 +190,14 @@ function mountShell(): void {
   const app = $('app');
   if (!app) return;
   app.innerHTML = `
-    <div class="app">
-      <header class="top-header">
-        <div class="topbar">
+    <header class="top-header" id="top-header" data-tauri-drag-region>
+      <div class="win-controls">
+        <button class="win-btn" type="button" data-action="win-min" title="最小化">${icons.winMin}</button>
+        <button class="win-btn" type="button" id="btn-win-max" data-action="win-max" title="最大化">${icons.winMax}</button>
+        <button class="win-btn win-close" type="button" data-action="win-close" title="关闭">${icons.winClose}</button>
+      </div>
+      <div class="header-inner" id="header-inner" data-tauri-drag-region>
+        <div class="topbar" data-tauri-drag-region>
           <div class="brand" data-action="go-home" title="LiteTV 首页">
             ${icons.logo}
             <span class="brand-name">LiteTV</span>
@@ -210,7 +215,7 @@ function mountShell(): void {
             ${icons.history}
           </button>
         </div>
-        <nav class="tabs" id="home-tabs">
+        <nav class="tabs" id="home-tabs" data-tauri-drag-region>
           ${HOME_TABS.map(
             (tab) => `<button data-action="switch-home-tab" data-tab="${esc(tab)}" class="${tab === state.homeTab ? 'active' : ''}">${esc(tab)}</button>`,
           ).join('')}
@@ -218,8 +223,10 @@ function mountShell(): void {
             <i></i><span id="source-pill-text">Kazumi 源</span>
           </button>
         </nav>
-      </header>
+      </div>
+    </header>
 
+    <div class="app">
       <main id="view-root"></main>
     </div>
 
@@ -235,7 +242,20 @@ function mountShell(): void {
   `;
 
   bindGlobalEvents();
+  syncMaxButtonIcon();
   updateHeaderMeta();
+}
+
+function syncMaxButtonIcon(): void {
+  getCurrentWindow()
+    .isMaximized()
+    .then((max) => {
+      const btn = $('btn-win-max');
+      if (!btn) return;
+      btn.innerHTML = max ? icons.winRestore : icons.winMax;
+      btn.title = max ? '还原' : '最大化';
+    })
+    .catch(() => {});
 }
 
 function updateHeaderMeta(): void {
@@ -255,11 +275,16 @@ function updateHeaderMeta(): void {
   }
 
   const tabsEl = $('home-tabs');
+  const headerInner = $('header-inner');
+  const isHome = state.view === 'home';
   if (tabsEl) {
-    tabsEl.style.display = state.view === 'home' ? 'flex' : 'none';
+    tabsEl.style.display = isHome ? 'flex' : 'none';
     tabsEl.querySelectorAll('button[data-action="switch-home-tab"]').forEach((btn) => {
       btn.classList.toggle('active', (btn as HTMLElement).dataset.tab === state.homeTab);
     });
+  }
+  if (headerInner) {
+    headerInner.classList.toggle('compact', !isHome);
   }
 
   const navActive: ViewName = state.view === 'search' ? 'home' : state.view === 'detail' ? state.prevView : state.view;
@@ -1403,6 +1428,10 @@ function bindGlobalEvents(): void {
     }
   });
 
+  window.addEventListener('resize', () => {
+    syncMaxButtonIcon();
+  });
+
   window.addEventListener('beforeunload', () => {
     flushHistoryProgress(true);
   });
@@ -1410,6 +1439,17 @@ function bindGlobalEvents(): void {
 
 async function handleAction(action: string, el: HTMLElement): Promise<void> {
   switch (action) {
+    case 'win-min':
+      await getCurrentWindow().minimize().catch(() => {});
+      break;
+    case 'win-max':
+      await getCurrentWindow().toggleMaximize().catch(() => {});
+      syncMaxButtonIcon();
+      break;
+    case 'win-close':
+      flushHistoryProgress(true);
+      await getCurrentWindow().close().catch(() => {});
+      break;
     case 'go-home':
       navigate('home');
       break;

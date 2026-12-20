@@ -20,9 +20,11 @@
         "minWidth": 820,
         "minHeight": 560,
         "resizable": true,
+        "decorations": false,
+        "shadow": true,
         "center": true,
         "theme": "Light",
-        "backgroundColor": "#e8f1ff"
+        "backgroundColor": "#eaf2ff"
       }
     ],
     "security": {
@@ -46,6 +48,7 @@
         "installMode": "currentUser",
         "languages": ["SimpChinese", "English"],
         "displayLanguageSelector": false,
+        "template": "nsis/installer.nsi",
         "installerHooks": "installer-hooks.nsh"
       }
     }

@@ -588,60 +588,6 @@ fn open_downloads_folder(state: State<'_, AppState>) -> Result<(), String> {
     Ok(())
 }
 
-#[cfg(target_os = "windows")]
-fn apply_windows_titlebar_color(window: &tauri::WebviewWindow) {
-    use std::ffi::c_void;
-    #[link(name = "dwmapi")]
-    extern "system" {
-        fn DwmSetWindowAttribute(
-            hwnd: *mut c_void,
-            dw_attribute: u32,
-            pv_attribute: *const c_void,
-            cb_attribute: u32,
-        ) -> i32;
-    }
-    const DWMWA_USE_IMMERSIVE_DARK_MODE: u32 = 20;
-    const DWMWA_BORDER_COLOR: u32 = 34;
-    const DWMWA_CAPTION_COLOR: u32 = 35;
-    const DWMWA_TEXT_COLOR: u32 = 36;
-
-    if let Ok(hwnd) = window.hwnd() {
-        let raw_hwnd = hwnd.0 as *mut c_void;
-        let dark_mode: i32 = 0; // Light caption chrome & buttons
-        // COLORREF uses 0x00BBGGRR: #e8f1ff (top header gradient stop)
-        let caption_color: u32 = 0x00FFF1E8;
-        let border_color: u32 = 0x00FFF1E8;
-        // #141923 text
-        let text_color: u32 = 0x00231914;
-        unsafe {
-            let _ = DwmSetWindowAttribute(
-                raw_hwnd,
-                DWMWA_USE_IMMERSIVE_DARK_MODE,
-                &dark_mode as *const _ as *const c_void,
-                std::mem::size_of::<i32>() as u32,
-            );
-            let _ = DwmSetWindowAttribute(
-                raw_hwnd,
-                DWMWA_CAPTION_COLOR,
-                &caption_color as *const _ as *const c_void,
-                std::mem::size_of::<u32>() as u32,
-            );
-            let _ = DwmSetWindowAttribute(
-                raw_hwnd,
-                DWMWA_BORDER_COLOR,
-                &border_color as *const _ as *const c_void,
-                std::mem::size_of::<u32>() as u32,
-            );
-            let _ = DwmSetWindowAttribute(
-                raw_hwnd,
-                DWMWA_TEXT_COLOR,
-                &text_color as *const _ as *const c_void,
-                std::mem::size_of::<u32>() as u32,
-            );
-        }
-    }
-}
-
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -669,12 +615,6 @@ pub fn run() {
             };
 
             app.manage(state);
-
-            #[cfg(target_os = "windows")]
-            if let Some(win) = app.get_webview_window("main") {
-                apply_windows_titlebar_color(&win);
-            }
-
             Ok(())
         })
         .on_window_event(|window, event| {

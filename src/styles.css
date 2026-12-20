@@ -24,6 +24,7 @@
   --danger: #e53848;
   --radius: 12px;
   --bottom-nav-h: 64px;
+  --content-max: 1360px;
 }
 
 html,
@@ -61,35 +62,72 @@ select {
 }
 
 .app {
-  max-width: 1280px;
+  max-width: var(--content-max);
   margin: 0 auto;
   padding-bottom: calc(var(--bottom-nav-h) + 28px);
 }
 
-/* 顶部 Header（浅色系，顶部色阶与原生标题栏 #e8f1ff 无缝衔接） */
+/* 顶部 Header（无原生标题栏，全宽无缝一体浅色顶栏） */
 header.top-header {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: linear-gradient(180deg, #e8f1ff 0%, rgba(244, 246, 251, 0.96) 100%);
-  backdrop-filter: blur(14px);
-  padding: 14px 20px 0;
-  border-bottom: 1px solid rgba(47, 123, 255, 0.12);
+  width: 100%;
+  background: linear-gradient(180deg, #e8f1ff 0%, #f4f6fb 100%);
+  border-bottom: 1px solid #dde6f5;
+}
+
+.header-inner {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 12px 20px 0;
+}
+.header-inner.compact {
+  padding-bottom: 12px;
+}
+
+.win-controls {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  height: 40px;
+}
+.win-btn {
+  width: 46px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #334059;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.win-btn:hover {
+  background: rgba(20, 42, 84, 0.08);
+  color: #141923;
+}
+.win-btn.win-close:hover {
+  background: #e81123;
+  color: #ffffff;
 }
 
 .topbar {
   display: flex;
   align-items: center;
   gap: 14px;
+  min-height: 40px;
 }
-
 .brand {
   display: flex;
   align-items: center;
   gap: 8px;
   cursor: pointer;
   flex: none;
-  padding-right: 4px;
+  padding-right: 2px;
 }
 .brand img,
 .brand svg {
@@ -105,6 +143,11 @@ header.top-header {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+@media (max-width: 1680px) {
+  .topbar {
+    padding-right: 138px;
+  }
 }
 
 .search-bar {
