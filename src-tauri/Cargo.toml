@@ -3,6 +3,7 @@ name = "litetv"
 version = "0.1.0"
 description = "轻量高性能桌面端追番看剧应用，兼容 Kazumi 源规则"
 authors = ["onllovtxy"]
+license-file = "../LICENSE"
 edition = "2021"
 
 [lib]

@@ -92,3 +92,9 @@ Release 配置已启用 `lto = true`、`codegen-units = 1`、`opt-level = "s"` �
 ## 免责声明
 
 LiteTV 仅作为通用的桌面端聚合浏览与规则解析播放器，自身不存储或提供任何音视频内容。所有视频源与规则均来自第三方开源仓库或用户自行导入。
+
+## License
+
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
+Licensed under the [MIT + No Capture License (MITNC-1.1)](LICENSE) (`LicenseRef-MITNC-1.1`).
